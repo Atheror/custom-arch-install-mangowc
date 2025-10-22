@@ -1,0 +1,25 @@
+# Backup files
+*.backup
+*~
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+temp/
+tmp/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Editor configs
+.vscode/
+.idea/
+*.sublime-*
+
+# Test files
+test_*
