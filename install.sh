@@ -155,6 +155,30 @@ EOF
     log_success "Brave policies configured at /etc/brave/policies/managed/GroupPolicy.json"
 }
 
+# Function to configure Brave Wayland flags
+configure_brave_wayland() {
+    log_info "Configuring Brave for Wayland..."
+
+    mkdir -p ~/.config
+
+    # Create Brave flags configuration for native Wayland support
+    cat > ~/.config/brave-flags.conf <<'EOF'
+# Brave Browser Wayland Flags
+# Enable native Wayland support
+--ozone-platform=wayland
+--ozone-platform-hint=wayland
+
+# Enable touchpad overscroll history navigation
+--enable-features=TouchpadOverscrollHistoryNavigation
+
+# Chromium crash workaround for Wayland color management on Hyprland
+# See: https://github.com/hyprwm/Hyprland/issues/11957
+--disable-features=WaylandWpColorManagerV1
+EOF
+
+    log_success "Brave Wayland flags configured at ~/.config/brave-flags.conf"
+}
+
 # Function to install VLC with plugins
 install_vlc_with_plugins() {
     log_info "Installing VLC with plugins..."
@@ -881,6 +905,7 @@ main() {
     install_yay
     install_brave
     configure_brave_policies
+    configure_brave_wayland
     install_vlc_with_plugins
     install_hyprland
     install_mangowc
@@ -911,6 +936,7 @@ main() {
     echo
     log_info "Configuration locations:"
     echo "  - Brave policies: /etc/brave/policies/managed/GroupPolicy.json"
+    echo "  - Brave Wayland flags: ~/.config/brave-flags.conf"
     echo "  - Hyprland config: ~/.config/hypr/hyprland.conf"
     echo "  - MangoWC config: ~/.config/mangowc/config"
     echo "  - Kitty config: ~/.config/kitty/kitty.conf"

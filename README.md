@@ -13,6 +13,8 @@ A comprehensive automated installation script for Arch Linux with a modern devel
 - **Kitty** - Default terminal emulator with GPU acceleration
 - **Brave Browser** - Privacy-focused browser with custom policies
   - Disabled: Wallet, Rewards, Tor, Talk, VPN
+  - Native Wayland support with optimized flags
+  - Touchpad gesture navigation enabled
 - **VLC Media Player** - Full codec support including DVD playback
 - **LazyVim** - Modern Neovim distribution with IDE features
 
@@ -124,7 +126,8 @@ All configuration files are automatically created:
 
 | Application | Configuration Path |
 |------------|-------------------|
-| Brave Browser | `/etc/brave/policies/managed/GroupPolicy.json` |
+| Brave Policies | `/etc/brave/policies/managed/GroupPolicy.json` |
+| Brave Wayland Flags | `~/.config/brave-flags.conf` |
 | Hyprland | `~/.config/hypr/hyprland.conf` |
 | MangoWC | `~/.config/mangowc/config` |
 | Kitty | `~/.config/kitty/kitty.conf` |
@@ -164,6 +167,25 @@ lzd     # lazydocker (Docker TUI)
 d       # docker
 dc      # docker-compose
 ```
+
+## Brave Browser Configuration
+
+The script configures Brave Browser for optimal Wayland performance:
+
+### Wayland Flags (`~/.config/brave-flags.conf`)
+- `--ozone-platform=wayland` - Enable native Wayland support
+- `--ozone-platform-hint=wayland` - Hint to use Wayland
+- `--enable-features=TouchpadOverscrollHistoryNavigation` - Touchpad gestures for back/forward
+- `--disable-features=WaylandWpColorManagerV1` - Workaround for Hyprland color management crash
+
+### Disabled Features (via Group Policy)
+- Brave Wallet
+- Brave Rewards
+- Brave Tor
+- Brave Talk
+- Brave VPN
+
+These configurations ensure a minimal, privacy-focused browser experience optimized for Wayland.
 
 ## Services Enabled
 
